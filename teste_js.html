@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste JavaScript</title>
+</head>
+<body>
+    <h1>Teste de JavaScript</h1>
+    <div id="resultado"></div>
+    
+    <script>
+        // Teste de sintaxe do main.js
+        try {
+            // Simular carregamento do main.js
+            console.log('Testando sintaxe JavaScript...');
+            
+            // Verificar se há erros de sintaxe
+            const script = document.createElement('script');
+            script.src = 'public/assets/js/main.js';
+            script.onload = function() {
+                document.getElementById('resultado').innerHTML = '<p style="color: green;">✅ main.js carregado com sucesso!</p>';
+            };
+            script.onerror = function() {
+                document.getElementById('resultado').innerHTML = '<p style="color: red;">❌ Erro ao carregar main.js</p>';
+            };
+            document.head.appendChild(script);
+            
+        } catch (error) {
+            document.getElementById('resultado').innerHTML = '<p style="color: red;">❌ Erro: ' + error.message + '</p>';
+        }
+    </script>
+</body>
+</html>

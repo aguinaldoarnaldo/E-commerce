@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Mundo dos Doces</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="logo">
+                        <a href="index.html" style="color: white; text-decoration: none;">
+                            <i class="fas fa-candy-cane"></i>
+                            Mundo dos Doces
+                        </a>
+                    </h1>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="checkout-steps">
+                        <span class="step active">
+                            <i class="fas fa-shopping-cart"></i>
+                            Carrinho
+                        </span>
+                        <span class="step active">
+                            <i class="fas fa-user"></i>
+                            Dados
+                        </span>
+                        <span class="step">
+                            <i class="fas fa-credit-card"></i>
+                            Pagamento
+                        </span>
+                        <span class="step">
+                            <i class="fas fa-check"></i>
+                            Confirmação
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Content -->
+    <main class="checkout-main">
+        <div class="container">
+            <div class="row">
+                <!-- Formulário de Checkout -->
+                <div class="col-lg-8">
+                    <div class="checkout-form">
+                        <h2>Informações de Entrega</h2>
+                        
+                        <form id="checkoutForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="firstName">Nome *</label>
+                                        <input type="text" id="firstName" name="firstName" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="lastName">Sobrenome *</label>
+                                        <input type="text" id="lastName" name="lastName" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">E-mail *</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Telefone *</label>
+                                <input type="tel" id="phone" name="phone" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="address">Endereço *</label>
+                                <input type="text" id="address" name="address" class="form-control" required>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="city">Cidade *</label>
+                                        <input type="text" id="city" name="city" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="state">Estado *</label>
+                                        <select id="state" name="state" class="form-control" required>
+                                            <option value="">Selecione</option>
+                                            <option value="LU">Luanda</option>
+                                            <option value="HU">Huambo</option>
+                                            <option value="BE">Benguela</option>
+                                            <option value="CU">Cunene</option>
+                                            <option value="CA">Cabinda</option>
+                                            <option value="ZA">Zaire</option>
+                                            <option value="UI">Uíge</option>
+                                            <option value="MA">Malanje</option>
+                                            <option value="LO">Lunda Norte</option>
+                                            <option value="LS">Lunda Sul</option>
+                                            <option value="MO">Moxico</option>
+                                            <option value="BI">Bié</option>
+                                            <option value="HA">Huíla</option>
+                                            <option value="NA">Namibe</option>
+                                            <option value="CC">Cuando Cubango</option>
+                                            <option value="BA">Bengo</option>
+                                            <option value="KW">Kwanza Norte</option>
+                                            <option value="KS">Kwanza Sul</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="zipCode">CEP *</label>
+                                        <input type="text" id="zipCode" name="zipCode" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="notes">Observações (opcional)</label>
+                                <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="Instruções especiais para entrega..."></textarea>
+                            </div>
+                            
+                            <h3>Método de Pagamento</h3>
+                            
+                            <div class="payment-methods">
+                                <div class="payment-option">
+                                    <input type="radio" id="pix" name="paymentMethod" value="pix" checked>
+                                    <label for="pix">
+                                        <i class="fas fa-qrcode"></i>
+                                        PIX
+                                        <span class="payment-discount">5% de desconto</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="payment-option">
+                                    <input type="radio" id="creditCard" name="paymentMethod" value="creditCard">
+                                    <label for="creditCard">
+                                        <i class="fas fa-credit-card"></i>
+                                        Cartão de Crédito
+                                    </label>
+                                </div>
+                                
+                                <div class="payment-option">
+                                    <input type="radio" id="debitCard" name="paymentMethod" value="debitCard">
+                                    <label for="debitCard">
+                                        <i class="fas fa-credit-card"></i>
+                                        Cartão de Débito
+                                    </label>
+                                </div>
+                                
+                                <div class="payment-option">
+                                    <input type="radio" id="cash" name="paymentMethod" value="cash">
+                                    <label for="cash">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        Dinheiro
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="checkout-actions">
+                                <a href="index.html" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left"></i>
+                                    Continuar Comprando
+                                </a>
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-lock"></i>
+                                    Finalizar Pedido
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Resumo do Pedido -->
+                <div class="col-lg-4">
+                    <div class="order-summary">
+                        <h3>Resumo do Pedido</h3>
+                        <div class="order-items" id="orderItems">
+                            <!-- Items will be loaded here -->
+                        </div>
+                        
+                        <div class="order-totals">
+                            <div class="total-line">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">R$ 0,00</span>
+                            </div>
+                            <div class="total-line">
+                                <span>Frete:</span>
+                                <span id="shipping">R$ 0,00</span>
+                            </div>
+                            <div class="total-line discount" id="discountLine" style="display: none;">
+                                <span>Desconto:</span>
+                                <span id="discount">-R$ 0,00</span>
+                            </div>
+                            <div class="total-line final">
+                                <span>Total:</span>
+                                <span id="total">R$ 0,00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="security-info">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Compra 100% segura e protegida</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Mundo dos Doces</h5>
+                    <p>Doces artesanais feitos com amor e ingredientes selecionados.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Links Úteis</h5>
+                    <ul>
+                        <li><a href="#about">Sobre Nós</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                        <li><a href="#privacy">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contato</h5>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@mundodosdoces.com</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/checkout.js"></script>
+</body>
+</html>

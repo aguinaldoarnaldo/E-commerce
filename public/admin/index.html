@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+ <html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Mundo dos Doces</title>
+    <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Sidebar -->
+    <nav class="admin-sidebar" id="adminSidebar">
+        <div class="sidebar-header">
+            <h3>
+                <i class="fas fa-candy-cane"></i>
+                Admin Panel
+            </h3>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="menu-item active" data-page="dashboard">
+                <a href="#" onclick="showPage('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i>
+                    Dashboard
+                </a>
+            </li>
+            <li class="menu-item" data-page="produtos">
+                <a href="#" onclick="showPage('produtos')">
+                    <i class="fas fa-box"></i>
+                    Produtos
+                </a>
+            </li>
+            <li class="menu-item" data-page="pedidos">
+                <a href="#" onclick="showPage('pedidos')">
+                    <i class="fas fa-shopping-cart"></i>
+                    Pedidos
+                </a>
+            </li>
+            <li class="menu-item" data-page="clientes">
+                <a href="#" onclick="showPage('clientes')">
+                    <i class="fas fa-users"></i>
+                    Clientes
+                </a>
+            </li>
+            <li class="menu-item" data-page="categorias">
+                <a href="#" onclick="showPage('categorias')">
+                    <i class="fas fa-tags"></i>
+                    Categorias
+                </a>
+            </li>
+            <li class="menu-item" data-page="configuracoes">
+                <a href="#" onclick="showPage('configuracoes')">
+                    <i class="fas fa-cog"></i>
+                    Configurações
+                </a>
+            </li>
+        </ul>
+        
+        <div class="sidebar-footer">
+            <a href="../index.html" class="btn btn-outline-light btn-sm">
+                <i class="fas fa-home"></i>
+                Ver Site
+            </a>
+            <button class="btn btn-danger btn-sm" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                Sair
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="btn btn-outline-secondary" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="header-right">
+                <span class="admin-user">
+                    <i class="fas fa-user-circle"></i>
+                    Administrador
+                </span>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="admin-content">
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page-content active">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalProdutos">0</h3>
+                                <p>Produtos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalPedidos">0</h3>
+                                <p>Pedidos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalClientes">0</h3>
+                                <p>Clientes</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalVendas">R$ 0,00</h3>
+                                <p>Vendas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Pedidos Recentes</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Cliente</th>
+                                                <th>Total</th>
+                                                <th>Status</th>
+                                                <th>Data</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="pedidosRecentes">
+                                            <!-- Pedidos serão carregados aqui -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Produtos em Destaque</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="produtosDestaque">
+                                    <!-- Produtos serão carregados aqui -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Produtos Page -->
+            <div id="produtos" class="page-content">
+                <div class="page-header">
+                    <h2>Gerenciar Produtos</h2>
+                    <button class="btn btn-primary" onclick="showProdutoModal()">
+                        <i class="fas fa-plus"></i>
+                        Novo Produto
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Imagem</th>
+                                        <th>Nome</th>
+                                        <th>Preço</th>
+                                        <th>Estoque</th>
+                                        <th>Categoria</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="produtosTable">
+                                    <!-- Produtos serão carregados aqui -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pedidos Page -->
+            <div id="pedidos" class="page-content">
+                <div class="page-header">
+                    <h2>Gerenciar Pedidos</h2>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Número</th>
+                                        <th>Cliente</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Data</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pedidosTable">
+                                    <!-- Pedidos serão carregados aqui -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clientes Page -->
+            <div id="clientes" class="page-content">
+                <div class="page-header">
+                    <h2>Gerenciar Clientes</h2>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nome</th>
+                                        <th>E-mail</th>
+                                        <th>Telefone</th>
+                                        <th>Cidade</th>
+                                        <th>Data Cadastro</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clientesTable">
+                                    <!-- Clientes serão carregados aqui -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categorias Page -->
+            <div id="categorias" class="page-content">
+                <div class="page-header">
+                    <h2>Gerenciar Categorias</h2>
+                    <button class="btn btn-primary" onclick="showCategoriaModal()">
+                        <i class="fas fa-plus"></i>
+                        Nova Categoria
+                    </button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nome</th>
+                                        <th>Descrição</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categoriasTable">
+                                    <!-- Categorias serão carregadas aqui -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Configurações Page -->
+            <div id="configuracoes" class="page-content">
+                <div class="page-header">
+                    <h2>Configurações do Sistema</h2>
+                </div>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <form id="configForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="frete_gratis_valor" class="form-label">Valor para Frete Grátis (R$)</label>
+                                        <input type="number" class="form-control" id="frete_gratis_valor" step="0.01">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="taxa_frete" class="form-label">Taxa de Frete (R$)</label>
+                                        <input type="number" class="form-control" id="taxa_frete" step="0.01">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="desconto_pix" class="form-label">Desconto PIX (%)</label>
+                                        <input type="number" class="form-control" id="desconto_pix" step="0.01">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="site_nome" class="form-label">Nome do Site</label>
+                                        <input type="text" class="form-control" id="site_nome">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="site_email" class="form-label">E-mail de Contato</label>
+                                        <input type="email" class="form-control" id="site_email">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="site_telefone" class="form-label">Telefone de Contato</label>
+                                        <input type="text" class="form-control" id="site_telefone">
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i>
+                                Salvar Configurações
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Produto Modal -->
+    <div class="modal fade" id="produtoModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="produtoModalTitle">Novo Produto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="produtoForm">
+                        <input type="hidden" id="produto_id">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="produto_nome" class="form-label">Nome *</label>
+                                    <input type="text" class="form-control" id="produto_nome" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="produto_preco" class="form-label">Preço kwz *</label>
+                                    <input type="number" class="form-control" id="produto_preco" step="0.01" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="produto_descricao" class="form-label">Descrição</label>
+                            <textarea class="form-control" id="produto_descricao" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="produto_categoria" class="form-label">Categoria *</label>
+                                    <select class="form-control" id="produto_categoria" required>
+                                        <option value="">Selecione uma categoria</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="produto_estoque" class="form-label">Estoque</label>
+                                    <input type="number" class="form-control" id="produto_estoque" min="0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="produto_imagem" class="form-label">Imagem do Produto</label>
+                                    <input type="file" class="form-control" id="produto_imagem" accept="image/*" onchange="previewImage(this)">
+                                    <div class="form-text">Formatos aceitos: JPG, PNG, GIF, WebP (máx. 5MB)</div>
+                                    <div id="imagePreview" class="mt-2" style="display: none;">
+                                        <img id="previewImg" src="" alt="Preview" class="img-thumbnail" style="max-width: 200px; max-height: 200px;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="produto_badge" class="form-label">Badge</label>
+                                    <input type="text" class="form-control" id="produto_badge" placeholder="Ex: Mais Vendido">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="produto_destaque">
+                                    <label class="form-check-label" for="produto_destaque">
+                                        Produto em Destaque
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="produto_ativo" checked>
+                                    <label class="form-check-label" for="produto_ativo">
+                                        Produto Ativo
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProduto()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categoria Modal -->
+    <div class="modal fade" id="categoriaModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="categoriaModalTitle">Nova Categoria</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="categoriaForm">
+                        <input type="hidden" id="categoria_id">
+                        <div class="mb-3">
+                            <label for="categoria_nome" class="form-label">Nome *</label>
+                            <input type="text" class="form-control" id="categoria_nome" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="categoria_descricao" class="form-label">Descrição</label>
+                            <textarea class="form-control" id="categoria_descricao" rows="3"></textarea>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="categoria_ativo" checked>
+                            <label class="form-check-label" for="categoria_ativo">
+                                Categoria Ativa
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCategoria()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

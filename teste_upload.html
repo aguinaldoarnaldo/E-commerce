@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Upload</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .teste { border: 1px solid #ccc; padding: 20px; margin: 10px 0; }
+        .sucesso { color: green; }
+        .erro { color: red; }
+        .info { color: blue; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Teste de Upload de Imagens</h1>
+    
+    <div class="teste">
+        <h3>Teste 1: Upload de Imagem</h3>
+        <input type="file" id="fileInput" accept="image/*">
+        <button onclick="testarUpload()">Testar Upload</button>
+        <div id="resultado1"></div>
+    </div>
+    
+    <div class="teste">
+        <h3>Teste 2: API de Upload</h3>
+        <button onclick="testarAPI()">Testar API</button>
+        <div id="resultado2"></div>
+    </div>
+    
+    <div class="teste">
+        <h3>Teste 3: Verificar Pasta</h3>
+        <button onclick="verificarPasta()">Verificar Pasta</button>
+        <div id="resultado3"></div>
+    </div>
+
+    <script>
+        function testarUpload() {
+            const fileInput = document.getElementById('fileInput');
+            const resultado = document.getElementById('resultado1');
+            
+            if (!fileInput.files[0]) {
+                resultado.innerHTML = '<p class="erro">❌ Selecione um arquivo primeiro</p>';
+                return;
+            }
+            
+            const file = fileInput.files[0];
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            resultado.innerHTML = '<p class="info">⏳ Enviando arquivo...</p>';
+            
+            fetch('public/api/upload.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('Status:', response.status);
+                console.log('Headers:', response.headers);
+                return response.text();
+            })
+            .then(text => {
+                console.log('Resposta bruta:', text);
+                try {
+                    const result = JSON.parse(text);
+                    if (result.success) {
+                        resultado.innerHTML = `
+                            <p class="sucesso">✅ Upload realizado com sucesso!</p>
+                            <p><strong>URL:</strong> ${result.data.url}</p>
+                            <p><strong>Arquivo:</strong> ${result.data.filename}</p>
+                            <p><strong>Tamanho:</strong> ${result.data.size} bytes</p>
+                        `;
+                    } else {
+                        resultado.innerHTML = `<p class="erro">❌ Erro: ${result.error}</p>`;
+                    }
+                } catch (e) {
+                    resultado.innerHTML = `
+                        <p class="erro">❌ Erro ao fazer parse do JSON</p>
+                        <p><strong>Resposta:</strong> ${text.substring(0, 200)}...</p>
+                    `;
+                }
+            })
+            .catch(error => {
+                resultado.innerHTML = `<p class="erro">❌ Erro de conexão: ${error.message}</p>`;
+            });
+        }
+        
+        function testarAPI() {
+            const resultado = document.getElementById('resultado2');
+            
+            fetch('public/api/upload.php', {
+                method: 'GET'
+            })
+            .then(response => response.text())
+            .then(text => {
+                resultado.innerHTML = `
+                    <p class="info">📡 Resposta da API:</p>
+                    <pre>${text}</pre>
+                `;
+            })
+            .catch(error => {
+                resultado.innerHTML = `<p class="erro">❌ Erro: ${error.message}</p>`;
+            });
+        }
+        
+        function verificarPasta() {
+            const resultado = document.getElementById('resultado3');
+            
+            fetch('uploads/')
+            .then(response => {
+                if (response.ok) {
+                    resultado.innerHTML = '<p class="sucesso">✅ Pasta uploads acessível</p>';
+                } else {
+                    resultado.innerHTML = '<p class="erro">❌ Pasta uploads não acessível</p>';
+                }
+            })
+            .catch(error => {
+                resultado.innerHTML = `<p class="erro">❌ Erro: ${error.message}</p>`;
+            });
+        }
+    </script>
+</body>
+</html>
